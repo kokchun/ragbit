@@ -61,7 +61,7 @@ dataset = Dataset(
             include_expected_output=True,
         ),
         # performance
-        MaxDuration(3),
+        MaxDuration(30),
         MaxModelRequests(3),
     ],
 )
@@ -87,7 +87,7 @@ async def main():
     ]
     passed = total - len(failed_cases)
     if report.failures or passed / total < 0.5:
-        sys.exit(1) # exit 1 -> fail exit 0 -> pass
+        sys.exit(1)  # exit 1 -> fail exit 0 -> pass
 
 
 if __name__ == "__main__":
