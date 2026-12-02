@@ -9,7 +9,7 @@ services:
     # injects variables from .env into the container that we spin up
     env_file:
       - .env
-    image: backend:v1
+    image: acrdemo7rs8e3.azurecr.io/backend:latest
 
   frontend:
     container_name: frontend
@@ -22,4 +22,4 @@ services:
       - backend
     environment:
       - API_URL=http://backend:8000
-    image: frontend:v1
+    image: acrdemo7rs8e3.azurecr.io/frontend:latest
