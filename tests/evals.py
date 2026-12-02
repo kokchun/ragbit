@@ -30,7 +30,7 @@ class WordCountLimit(Evaluator):
 
 
 dataset = Dataset(
-    name="coach_agent_eval",
+    name="ragbit_eval",
     cases=[
         Case(name="short_rabbit", inputs="why are some rabbits so short?"),
         Case(
@@ -87,7 +87,7 @@ async def main():
     ]
     passed = total - len(failed_cases)
     if report.failures or passed / total < 0.5:
-        sys.exit(1)
+        sys.exit(1) # exit 1 -> fail exit 0 -> pass
 
 
 if __name__ == "__main__":
