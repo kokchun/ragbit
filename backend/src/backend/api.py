@@ -15,6 +15,11 @@ logfire.instrument_fastapi(app)
 logfire.instrument_httpx()
 
 
+@app.get("/test")
+async def test():
+    return {"cool_number": "42"}
+
+
 @app.post("/rag/query")
 async def query_documentation(query: Prompt):
     result = await rag_agent.run(query.prompt)
